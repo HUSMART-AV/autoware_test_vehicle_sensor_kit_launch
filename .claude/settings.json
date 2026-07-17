@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:autowarefoundation.github.io)",
+      "Bash(gh api *)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(curl -s \"https://api.github.com/search/code?q=creating-sensor-model+repo:autowarefoundation/autoware-documentation\")",
+      "Bash(curl -s \"https://api.github.com/repos/autowarefoundation/autoware-documentation/git/trees/main?recursive=1\")",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/autowarefoundation/autoware-documentation/main/docs/tutorials/integrating-autoware/creating-vehicle-and-sensor-model/creating-sensor-model/index.md\")"
+    ]
+  }
+}
