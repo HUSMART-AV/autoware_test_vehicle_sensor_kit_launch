@@ -12,11 +12,18 @@
     synchronized_pointcloud_postfix: pointcloud
     input_twist_topic_type: twist
     input_topics: [
-                    "/sensing/lidar/rs_helios_top/pointcloud_before_sync",
-                    "/sensing/lidar/rs_bpearl_front/pointcloud_before_sync",
+                    "/sensing/lidar/ot128_top/pointcloud_before_sync",
+                    "/sensing/lidar/jt128_front/pointcloud_before_sync",
+                    "/sensing/lidar/jt128_front_left/pointcloud_before_sync",
+                    "/sensing/lidar/jt128_front_right/pointcloud_before_sync",
+                    "/sensing/lidar/jt128_left/pointcloud_before_sync",
+                    "/sensing/lidar/jt128_right/pointcloud_before_sync",
+                    "/sensing/lidar/jt128_rear_left/pointcloud_before_sync",
+                    "/sensing/lidar/jt128_rear_right/pointcloud_before_sync",
+                    "/sensing/lidar/jt128_rear/pointcloud_before_sync",
                 ]
     output_frame: base_link
     matching_strategy:
       type: advanced
-      lidar_timestamp_offsets: [0.0, 0.015]
-      lidar_timestamp_noise_window: [0.01, 0.01]
+      lidar_timestamp_offsets: [0.0, 0.01, 0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.045]
+      lidar_timestamp_noise_window: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]

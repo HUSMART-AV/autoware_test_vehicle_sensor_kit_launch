@@ -9,15 +9,33 @@
   <group>
     <push-ros-namespace namespace="lidar"/>
 
+    <!-- OT128: Hesai 128-channel long-range, roof-mounted (instrumented range 0.3-230m) -->
     <group>
-      <push-ros-namespace namespace="rs_helios_top"/>
-      <include file="$(find-pkg-share common_sensor_launch)/launch/robosense_Helios.launch.xml">
-        <arg name="max_range" value="150.0"/>
-        <arg name="sensor_frame" value="rs_helios_top"/>
+      <push-ros-namespace namespace="ot128_top"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_OT128.launch.xml">
+        <arg name="max_range" value="230.0"/>
+        <arg name="min_range" value="0.3"/>
+        <arg name="sensor_frame" value="ot128_top"/>
         <arg name="sensor_ip" value="192.168.1.201"/>
         <arg name="host_ip" value="$(var host_ip)"/>
         <arg name="data_port" value="2368"/>
-        <arg name="gnss_port" value="7788"/>
+        <arg name="scan_phase" value="0.0"/>
+        <arg name="launch_driver" value="$(var launch_driver)"/>
+        <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
+        <arg name="container_name" value="pointcloud_container"/>
+      </include>
+    </group>
+
+    <!-- JT128 x8: Hesai 128-channel mid-range perimeter ring (instrumented range 0-60m), blind-spot coverage -->
+    <group>
+      <push-ros-namespace namespace="jt128_front"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_JT128.launch.xml">
+        <arg name="max_range" value="60.0"/>
+        <arg name="min_range" value="0.05"/>
+        <arg name="sensor_frame" value="jt128_front"/>
+        <arg name="sensor_ip" value="192.168.1.202"/>
+        <arg name="host_ip" value="$(var host_ip)"/>
+        <arg name="data_port" value="2369"/>
         <arg name="scan_phase" value="0.0"/>
         <arg name="launch_driver" value="$(var launch_driver)"/>
         <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
@@ -26,14 +44,110 @@
     </group>
 
     <group>
-      <push-ros-namespace namespace="rs_bpearl_front"/>
-      <include file="$(find-pkg-share common_sensor_launch)/launch/robosense_Bpearl.launch.xml">
-        <arg name="max_range" value="30.0"/>
-        <arg name="sensor_frame" value="rs_bpearl_front"/>
-        <arg name="sensor_ip" value="192.168.1.202"/>
+      <push-ros-namespace namespace="jt128_front_left"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_JT128.launch.xml">
+        <arg name="max_range" value="60.0"/>
+        <arg name="min_range" value="0.05"/>
+        <arg name="sensor_frame" value="jt128_front_left"/>
+        <arg name="sensor_ip" value="192.168.1.203"/>
         <arg name="host_ip" value="$(var host_ip)"/>
-        <arg name="data_port" value="2369"/>
-        <arg name="gnss_port" value="7789"/>
+        <arg name="data_port" value="2370"/>
+        <arg name="scan_phase" value="0.0"/>
+        <arg name="launch_driver" value="$(var launch_driver)"/>
+        <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
+        <arg name="container_name" value="pointcloud_container"/>
+      </include>
+    </group>
+
+    <group>
+      <push-ros-namespace namespace="jt128_front_right"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_JT128.launch.xml">
+        <arg name="max_range" value="60.0"/>
+        <arg name="min_range" value="0.05"/>
+        <arg name="sensor_frame" value="jt128_front_right"/>
+        <arg name="sensor_ip" value="192.168.1.204"/>
+        <arg name="host_ip" value="$(var host_ip)"/>
+        <arg name="data_port" value="2371"/>
+        <arg name="scan_phase" value="0.0"/>
+        <arg name="launch_driver" value="$(var launch_driver)"/>
+        <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
+        <arg name="container_name" value="pointcloud_container"/>
+      </include>
+    </group>
+
+    <group>
+      <push-ros-namespace namespace="jt128_left"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_JT128.launch.xml">
+        <arg name="max_range" value="60.0"/>
+        <arg name="min_range" value="0.05"/>
+        <arg name="sensor_frame" value="jt128_left"/>
+        <arg name="sensor_ip" value="192.168.1.205"/>
+        <arg name="host_ip" value="$(var host_ip)"/>
+        <arg name="data_port" value="2372"/>
+        <arg name="scan_phase" value="0.0"/>
+        <arg name="launch_driver" value="$(var launch_driver)"/>
+        <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
+        <arg name="container_name" value="pointcloud_container"/>
+      </include>
+    </group>
+
+    <group>
+      <push-ros-namespace namespace="jt128_right"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_JT128.launch.xml">
+        <arg name="max_range" value="60.0"/>
+        <arg name="min_range" value="0.05"/>
+        <arg name="sensor_frame" value="jt128_right"/>
+        <arg name="sensor_ip" value="192.168.1.206"/>
+        <arg name="host_ip" value="$(var host_ip)"/>
+        <arg name="data_port" value="2373"/>
+        <arg name="scan_phase" value="0.0"/>
+        <arg name="launch_driver" value="$(var launch_driver)"/>
+        <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
+        <arg name="container_name" value="pointcloud_container"/>
+      </include>
+    </group>
+
+    <group>
+      <push-ros-namespace namespace="jt128_rear_left"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_JT128.launch.xml">
+        <arg name="max_range" value="60.0"/>
+        <arg name="min_range" value="0.05"/>
+        <arg name="sensor_frame" value="jt128_rear_left"/>
+        <arg name="sensor_ip" value="192.168.1.207"/>
+        <arg name="host_ip" value="$(var host_ip)"/>
+        <arg name="data_port" value="2374"/>
+        <arg name="scan_phase" value="0.0"/>
+        <arg name="launch_driver" value="$(var launch_driver)"/>
+        <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
+        <arg name="container_name" value="pointcloud_container"/>
+      </include>
+    </group>
+
+    <group>
+      <push-ros-namespace namespace="jt128_rear_right"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_JT128.launch.xml">
+        <arg name="max_range" value="60.0"/>
+        <arg name="min_range" value="0.05"/>
+        <arg name="sensor_frame" value="jt128_rear_right"/>
+        <arg name="sensor_ip" value="192.168.1.208"/>
+        <arg name="host_ip" value="$(var host_ip)"/>
+        <arg name="data_port" value="2375"/>
+        <arg name="scan_phase" value="0.0"/>
+        <arg name="launch_driver" value="$(var launch_driver)"/>
+        <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
+        <arg name="container_name" value="pointcloud_container"/>
+      </include>
+    </group>
+
+    <group>
+      <push-ros-namespace namespace="jt128_rear"/>
+      <include file="$(find-pkg-share common_sensor_launch)/launch/hesai_JT128.launch.xml">
+        <arg name="max_range" value="60.0"/>
+        <arg name="min_range" value="0.05"/>
+        <arg name="sensor_frame" value="jt128_rear"/>
+        <arg name="sensor_ip" value="192.168.1.209"/>
+        <arg name="host_ip" value="$(var host_ip)"/>
+        <arg name="data_port" value="2376"/>
         <arg name="scan_phase" value="0.0"/>
         <arg name="launch_driver" value="$(var launch_driver)"/>
         <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>

@@ -23,27 +23,17 @@
     <!-- sensor -->
     <xacro:property name="calibration" value="${xacro.load_yaml('$(arg config_dir)/sensor_kit_calibration.yaml')}"/>
 
-    <!-- lidar -->
-    <xacro:VLS-128 parent="sensor_kit_base_link" name="rs_helios_top" topic="/points_raw" hz="10" samples="220" gpu="$(arg gpu)">
+    <!-- lidar: OT128 long-range, roof-mounted -->
+    <xacro:VLS-128 parent="sensor_kit_base_link" name="ot128_top" topic="/points_raw" hz="10" samples="220" gpu="$(arg gpu)">
       <origin
-        xyz="${calibration['sensor_kit_base_link']['rs_helios_top_base_link']['x']}
-             ${calibration['sensor_kit_base_link']['rs_helios_top_base_link']['y']}
-             ${calibration['sensor_kit_base_link']['rs_helios_top_base_link']['z']}"
-        rpy="${calibration['sensor_kit_base_link']['rs_helios_top_base_link']['roll']}
-             ${calibration['sensor_kit_base_link']['rs_helios_top_base_link']['pitch']}
-             ${calibration['sensor_kit_base_link']['rs_helios_top_base_link']['yaw']}"
+        xyz="${calibration['sensor_kit_base_link']['ot128_top_base_link']['x']}
+             ${calibration['sensor_kit_base_link']['ot128_top_base_link']['y']}
+             ${calibration['sensor_kit_base_link']['ot128_top_base_link']['z']}"
+        rpy="${calibration['sensor_kit_base_link']['ot128_top_base_link']['roll']}
+             ${calibration['sensor_kit_base_link']['ot128_top_base_link']['pitch']}
+             ${calibration['sensor_kit_base_link']['ot128_top_base_link']['yaw']}"
       />
     </xacro:VLS-128>
-    <xacro:VLP-16 parent="sensor_kit_base_link" name="rs_bpearl_front" topic="/points_raw" hz="10" samples="220" gpu="$(arg gpu)">
-      <origin
-        xyz="${calibration['sensor_kit_base_link']['rs_bpearl_front_base_link']['x']}
-             ${calibration['sensor_kit_base_link']['rs_bpearl_front_base_link']['y']}
-             ${calibration['sensor_kit_base_link']['rs_bpearl_front_base_link']['z']}"
-        rpy="${calibration['sensor_kit_base_link']['rs_bpearl_front_base_link']['roll']}
-             ${calibration['sensor_kit_base_link']['rs_bpearl_front_base_link']['pitch']}
-             ${calibration['sensor_kit_base_link']['rs_bpearl_front_base_link']['yaw']}"
-      />
-    </xacro:VLP-16>
 
     <!-- camera -->
     <xacro:monocular_camera_macro
