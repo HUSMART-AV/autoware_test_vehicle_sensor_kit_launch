@@ -1,7 +1,9 @@
 <launch>
   <!-- Params -->
   <arg name="launch_driver" default="true"/>
-  <arg name="model" default="JT128"/>
+  <!-- nebula v1.1.0 has no JT128 driver; PandarQT128 (short-range 128ch near-field)
+       is the closest supported stand-in. Replace when nebula adds real JT128 support. -->
+  <arg name="model" default="PandarQT128"/>
   <arg name="max_range" default="60.0"/>
   <arg name="min_range" default="0.05"/>
   <arg name="sensor_frame" default="hesai"/>
